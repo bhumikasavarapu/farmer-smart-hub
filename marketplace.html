@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Marketplace</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial;
+            background: #0d0d0d;
+            color: white;
+        }
+
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 25px;
+
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(12px);
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.6);
+        }
+
+        .back {
+            cursor: pointer;
+            font-size: 18px;
+        }
+
+        .icons {
+            display: flex;
+            gap: 20px;
+            font-size: 22px;
+            cursor: pointer;
+        }
+
+        .container {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+            padding: 30px;
+        }
+
+        .brand {
+            grid-column: 2/3;
+            grid-row: 2/3;
+
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(14px);
+
+            border-radius: 20px;
+            padding: 35px;
+
+            text-align: center;
+            position: relative;
+
+            animation: premiumFloat 4s ease-in-out infinite;
+        }
+
+        .brand::before {
+            content: "";
+            position: absolute;
+            width: 140%;
+            height: 140%;
+            background: radial-gradient(circle, rgba(0, 255, 150, 0.25), transparent 70%);
+            filter: blur(40px);
+            z-index: -1;
+            animation: glowPulse 4s ease-in-out infinite;
+        }
+
+        @keyframes premiumFloat {
+            0% {
+                transform: translateY(0px);
+                opacity: 0.85;
+            }
+
+            50% {
+                transform: translateY(-10px);
+                opacity: 1;
+            }
+
+            100% {
+                transform: translateY(0px);
+                opacity: 0.85;
+            }
+        }
+
+        @keyframes glowPulse {
+            0% {
+                opacity: 0.3;
+            }
+
+            50% {
+                opacity: 0.7;
+            }
+
+            100% {
+                opacity: 0.3;
+            }
+        }
+
+        .card {
+            position: relative;
+            height: 260px;
+            border-radius: 20px;
+            overflow: hidden;
+            cursor: pointer;
+
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.7);
+            transition: 0.4s;
+        }
+
+        .card:hover {
+            transform: scale(1.05);
+        }
+
+        .card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: brightness(0.7);
+        }
+
+        .overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+
+            background: rgba(0, 0, 0, 0.4);
+        }
+
+        .btn {
+            margin-top: 10px;
+            padding: 8px 20px;
+            border-radius: 20px;
+            border: none;
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="topbar">
+        <div class="back" onclick="goBack()">⬅ Back</div>
+
+        <div class="icons">
+            <div onclick="goWishlist()">❤️</div>
+            <div onclick="goCart()">🛒</div>
+        </div>
+    </div>
+
+    <div class="container">
+
+        <div class="card" onclick="goVeg()">
+            <img src="https://images.pexels.com/photos/1435904/pexels-photo-1435904.jpeg">
+            <div class="overlay">
+                <h1>🥕 Vegetables</h1>
+                <button class="btn">Explore</button>
+            </div>
+        </div>
+
+        <div class="card" onclick="goFruit()">
+            <img src="https://images.pexels.com/photos/1132047/pexels-photo-1132047.jpeg">
+            <div class="overlay">
+                <h1>🍎 Fruits</h1>
+                <button class="btn">Explore</button>
+            </div>
+        </div>
+
+        <!-- ✅ REAL LEAFY IMAGE + CACHE BREAK -->
+        <div class="card" onclick="goLeafy()">
+            <img src="https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=800&q=80&v=2">
+            <div class="overlay">
+                <h1>🌿 Leafy</h1>
+                <button class="btn">Explore</button>
+            </div>
+        </div>
+
+        <div class="card" onclick="goSeeds()">
+            <img src="https://images.pexels.com/photos/4505168/pexels-photo-4505168.jpeg">
+            <div class="overlay">
+                <h1>🌱 Seeds</h1>
+                <button class="btn">Explore</button>
+            </div>
+        </div>
+
+        <div class="brand">
+            <h1>🌿 Bhumi's Project</h1>
+            <p>Smart Farming Marketplace</p>
+        </div>
+
+        <div class="card" onclick="goSoil()">
+            <img src="https://images.pexels.com/photos/4207909/pexels-photo-4207909.jpeg">
+            <div class="overlay">
+                <h1>🪨 Soil</h1>
+                <button class="btn">Explore</button>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        function goBack() { window.location.href = "index.html"; }
+        function goCart() { alert("Cart page coming soon"); }
+        function goWishlist() { alert("Wishlist page coming soon"); }
+
+        function goVeg() { window.location.href = "vegetables.html"; }
+        function goFruit() { window.location.href = "fruits.html"; }
+        function goLeafy() { window.location.href = "leafy.html"; }
+        function goSeeds() { window.location.href = "seeds.html"; }
+        function goSoil() { window.location.href = "soil-products.html"; }
+    </script>
+
+</body>
+
+</html>

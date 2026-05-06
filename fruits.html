@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Fruits</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial;
+            background: #0d0d0d;
+            color: white;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            padding: 15px 25px;
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .products {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 20px;
+            padding: 25px;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 15px;
+            padding: 15px;
+            text-align: center;
+        }
+
+        .card img {
+            width: 100%;
+            height: 120px;
+            object-fit: cover;
+            border-radius: 10px;
+        }
+
+        .controls {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .action-row {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 10px;
+        }
+
+        button {
+            background: #c62828;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            padding: 5px 10px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #e53935;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="header">
+        <div onclick="goBack()">⬅ Fruits</div>
+        <div onclick="goCart()">🛒 Cart</div>
+    </div>
+
+    <div class="products">
+
+        <!-- Apple -->
+        <div class="card">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/1/15/Red_Apple.jpg">
+            <div>Apple</div>
+            <div>per 1 kg</div>
+            <div>₹120</div>
+
+            <div class="action-row">
+                <div class="controls">
+                    <button onclick="dec('apple')">−</button>
+                    <span id="apple">0</span>
+                    <button onclick="inc('apple')">+</button>
+                </div>
+                <button onclick="addToCart('apple')">🛒 Add</button>
+            </div>
+        </div>
+
+        <!-- Banana -->
+        <div class="card">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/8/8a/Banana-Single.jpg">
+            <div>Banana</div>
+            <div>per dozen</div>
+            <div>₹60</div>
+
+            <div class="action-row">
+                <div class="controls">
+                    <button onclick="dec('banana')">−</button>
+                    <span id="banana">0</span>
+                    <button onclick="inc('banana')">+</button>
+                </div>
+                <button onclick="addToCart('banana')">🛒 Add</button>
+            </div>
+        </div>
+
+        <!-- Mango -->
+        <div class="card">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/9/90/Hapus_Mango.jpg">
+            <div>Mango</div>
+            <div>per 1 kg</div>
+            <div>₹150</div>
+
+            <div class="action-row">
+                <div class="controls">
+                    <button onclick="dec('mango')">−</button>
+                    <span id="mango">0</span>
+                    <button onclick="inc('mango')">+</button>
+                </div>
+                <button onclick="addToCart('mango')">🛒 Add</button>
+            </div>
+        </div>
+
+        <!-- Orange -->
+        <div class="card">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/c/c4/Orange-Fruit-Pieces.jpg">
+            <div>Orange</div>
+            <div>per 1 kg</div>
+            <div>₹80</div>
+
+            <div class="action-row">
+                <div class="controls">
+                    <button onclick="dec('orange')">−</button>
+                    <span id="orange">0</span>
+                    <button onclick="inc('orange')">+</button>
+                </div>
+                <button onclick="addToCart('orange')">🛒 Add</button>
+            </div>
+        </div>
+
+        <!-- Grapes -->
+        <div class="card">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/1/13/Seedless_grapes.jpg">
+            <div>Grapes</div>
+            <div>per 500 g</div>
+            <div>₹70</div>
+
+            <div class="action-row">
+                <div class="controls">
+                    <button onclick="dec('grapes')">−</button>
+                    <span id="grapes">0</span>
+                    <button onclick="inc('grapes')">+</button>
+                </div>
+                <button onclick="addToCart('grapes')">🛒 Add</button>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        let cart = JSON.parse(localStorage.getItem("cart")) || {};
+
+        function inc(i) { cart[i] = (cart[i] || 0) + 1; save(); }
+        function dec(i) { if (cart[i] > 0) cart[i]--; save(); }
+
+        function save() {
+            localStorage.setItem("cart", JSON.stringify(cart));
+            updateUI();
+        }
+
+        function updateUI() {
+            document.querySelectorAll("span[id]").forEach(e => {
+                e.innerText = cart[e.id] || 0;
+            });
+        }
+
+        function addToCart(i) {
+            if (cart[i] > 0) alert(i + " added to cart");
+            else alert("Select quantity first");
+        }
+
+        updateUI();
+
+        function goBack() { window.location.href = "marketplace.html"; }
+        function goCart() { window.location.href = "cart.html"; }
+    </script>
+
+</body>
+
+</html>

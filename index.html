@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Farmer Smart Hub</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial;
+        }
+
+        /* HERO (CENTERED — FIXED) */
+        .hero {
+            height: 100vh;
+            background: url('https://images.unsplash.com/photo-1500382017468-9049fed747ef') no-repeat center/cover;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-align: center;
+        }
+
+        /* TITLE */
+        h1 {
+            animation: fadeUp 1s ease;
+        }
+
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* BUTTON */
+        .glass-btn {
+            padding: 12px 25px;
+            margin: 10px;
+            border: none;
+            color: white;
+            font-size: 16px;
+            cursor: pointer;
+
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(10px);
+
+            border-radius: 12px;
+            box-shadow: 6px 6px 20px rgba(0, 0, 0, 0.7);
+
+            transition: 0.3s;
+        }
+
+        .glass-btn:hover {
+            transform: translateY(-5px) scale(1.08);
+        }
+
+        /* MARKET */
+        .market-box {
+            margin-top: 20px;
+            padding: 25px 60px;
+            font-size: 20px;
+
+            background: rgba(0, 0, 0, 0.5);
+            border-radius: 15px;
+
+            backdrop-filter: blur(10px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.8);
+
+            animation: pulse 2s infinite alternate;
+            cursor: pointer;
+        }
+
+        @keyframes pulse {
+            from {
+                transform: scale(1);
+            }
+
+            to {
+                transform: scale(1.05);
+            }
+        }
+
+        /* OPTIONS */
+        .options {
+            margin-top: 20px;
+        }
+
+        /* CART */
+        .cart {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            font-size: 22px;
+            cursor: pointer;
+
+            background: rgba(255, 255, 255, 0.15);
+            padding: 10px;
+            border-radius: 50%;
+
+            backdrop-filter: blur(10px);
+            box-shadow: 4px 4px 15px rgba(0, 0, 0, 0.6);
+        }
+
+        /* WEATHER */
+        .weather-box {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+
+            padding: 15px 18px;
+            border-radius: 12px;
+
+            background: rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(12px);
+
+            color: white;
+            font-size: 14px;
+
+            box-shadow: 6px 6px 20px rgba(0, 0, 0, 0.7);
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- WEATHER -->
+    <div class="weather-box" id="weather">
+        Allow location...
+    </div>
+
+    <!-- CART -->
+    <div class="cart" onclick="goMarket()">🛒</div>
+
+    <div class="hero">
+
+        <h1>Farmer Smart Hub 🌾</h1>
+
+        <button class="glass-btn" onclick="goLogin()">Login / Signup</button>
+
+        <div class="market-box" onclick="goMarket()">
+            🛒 Marketplace 🍅🥬🥕
+        </div>
+
+        <div class="options">
+            <button class="glass-btn" onclick="goCultivation()">Cultivation</button>
+            <button class="glass-btn" onclick="goPesticides()">Pesticides</button>
+            <button class="glass-btn" onclick="goSoil()">Soil Types</button>
+        </div>
+
+    </div>
+
+    <script>
+
+        /* WEATHER (FIXED PROPERLY) */
+        navigator.geolocation.getCurrentPosition(success, error);
+
+        async function success(pos) {
+            let lat = pos.coords.latitude;
+            let lon = pos.coords.longitude;
+
+            try {
+                let res = await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current_weather=true`);
+                let data = await res.json();
+
+                document.getElementById("weather").innerHTML =
+                    `📍 Your Location<br>
+         🌡 ${data.current_weather.temperature}°C<br>
+         💨 ${data.current_weather.windspeed} km/h`;
+
+            } catch {
+                document.getElementById("weather").innerHTML = "Weather error ❌";
+            }
+        }
+
+        function error() {
+            document.getElementById("weather").innerHTML = "Location blocked ❌";
+        }
+
+        /* NAVIGATION */
+        function goMarket() { window.location.href = "marketplace.html"; }
+        function goLogin() { window.location.href = "login.html"; }
+        function goCultivation() { window.location.href = "cultivation.html"; }
+        function goPesticides() { window.location.href = "pesticides.html"; }
+        function goSoil() { window.location.href = "soil.html"; }
+
+    </script>
+
+</body>
+
+</html>

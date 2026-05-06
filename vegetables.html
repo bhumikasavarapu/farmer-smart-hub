@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Vegetables</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial;
+            background: #0d0d0d;
+            color: white;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 25px;
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+        }
+
+        .products {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 20px;
+            padding: 25px;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 15px;
+            padding: 15px;
+            transition: 0.3s;
+            text-align: center;
+        }
+
+        .card:hover {
+            transform: scale(1.05);
+        }
+
+        .card img {
+            width: 100%;
+            height: 120px;
+            object-fit: cover;
+            border-radius: 10px;
+        }
+
+        .name {
+            margin: 10px 0 5px;
+            font-size: 14px;
+        }
+
+        .qty {
+            font-size: 12px;
+            opacity: 0.6;
+        }
+
+        .price {
+            margin-top: 5px;
+            font-weight: bold;
+        }
+
+        .controls {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .action-row {
+            margin-top: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        button {
+            padding: 5px 10px;
+            border: none;
+            border-radius: 5px;
+            background: #2e7d32;
+            color: white;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #43a047;
+        }
+
+        .add-cart {
+            padding: 6px 10px;
+            font-size: 13px;
+        }
+
+        @media(max-width:900px) {
+            .products {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="header">
+        <div onclick="goBack()">⬅ Vegetables</div>
+        <div onclick="goCart()">🛒 Cart</div>
+    </div>
+
+    <div class="products">
+
+        <!-- TEMPLATE USED FOR ALL -->
+
+        <!-- Tomato -->
+        <div class="card">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/8/89/Tomato_je.jpg">
+            <div class="name">Tomato</div>
+            <div class="qty">per 1 kg</div>
+            <div class="price">₹20</div>
+
+            <div class="action-row">
+                <div class="controls">
+                    <button onclick="dec('tomato')">−</button>
+                    <span id="tomato">0</span>
+                    <button onclick="inc('tomato')">+</button>
+                </div>
+                <button class="add-cart" onclick="addToCart('tomato')">🛒 Add</button>
+            </div>
+        </div>
+
+        <!-- Potato -->
+        <div class="card">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/a/ab/Patates.jpg">
+            <div class="name">Potato</div>
+            <div class="qty">per 1 kg</div>
+            <div class="price">₹25</div>
+
+            <div class="action-row">
+                <div class="controls">
+                    <button onclick="dec('potato')">−</button>
+                    <span id="potato">0</span>
+                    <button onclick="inc('potato')">+</button>
+                </div>
+                <button class="add-cart" onclick="addToCart('potato')">🛒 Add</button>
+            </div>
+        </div>
+
+        <!-- Onion -->
+        <div class="card">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/2/25/Onion_on_White.JPG">
+            <div class="name">Onion</div>
+            <div class="qty">per 1 kg</div>
+            <div class="price">₹30</div>
+
+            <div class="action-row">
+                <div class="controls">
+                    <button onclick="dec('onion')">−</button>
+                    <span id="onion">0</span>
+                    <button onclick="inc('onion')">+</button>
+                </div>
+                <button class="add-cart" onclick="addToCart('onion')">🛒 Add</button>
+            </div>
+        </div>
+
+        <!-- Carrot -->
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1447175008436-054170c2e979">
+            <div class="name">Carrot</div>
+            <div class="qty">per 500 g</div>
+            <div class="price">₹18</div>
+
+            <div class="action-row">
+                <div class="controls">
+                    <button onclick="dec('carrot')">−</button>
+                    <span id="carrot">0</span>
+                    <button onclick="inc('carrot')">+</button>
+                </div>
+                <button class="add-cart" onclick="addToCart('carrot')">🛒 Add</button>
+            </div>
+        </div>
+
+        <!-- Brinjal -->
+        <div class="card">
+            <img src="https://images.pexels.com/photos/321551/pexels-photo-321551.jpeg">
+            <div class="name">Brinjal</div>
+            <div class="qty">per 1 kg</div>
+            <div class="price">₹28</div>
+
+            <div class="action-row">
+                <div class="controls">
+                    <button onclick="dec('brinjal')">−</button>
+                    <span id="brinjal">0</span>
+                    <button onclick="inc('brinjal')">+</button>
+                </div>
+                <button class="add-cart" onclick="addToCart('brinjal')">🛒 Add</button>
+            </div>
+        </div>
+
+        <!-- Cabbage -->
+        <div class="card">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/6/6f/Cabbage_and_cross_section_on_white.jpg">
+            <div class="name">Cabbage</div>
+            <div class="qty">per 1 kg</div>
+            <div class="price">₹22</div>
+
+            <div class="action-row">
+                <div class="controls">
+                    <button onclick="dec('cabbage')">−</button>
+                    <span id="cabbage">0</span>
+                    <button onclick="inc('cabbage')">+</button>
+                </div>
+                <button class="add-cart" onclick="addToCart('cabbage')">🛒 Add</button>
+            </div>
+        </div>
+
+        <!-- Cauliflower -->
+        <div class="card">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/2/2f/Cauliflower.JPG">
+            <div class="name">Cauliflower</div>
+            <div class="qty">per piece</div>
+            <div class="price">₹35</div>
+
+            <div class="action-row">
+                <div class="controls">
+                    <button onclick="dec('cauliflower')">−</button>
+                    <span id="cauliflower">0</span>
+                    <button onclick="inc('cauliflower')">+</button>
+                </div>
+                <button class="add-cart" onclick="addToCart('cauliflower')">🛒 Add</button>
+            </div>
+        </div>
+
+        <!-- Lady Finger -->
+        <div class="card">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/3/3b/Okra.jpg">
+            <div class="name">Lady Finger</div>
+            <div class="qty">per 500 g</div>
+            <div class="price">₹24</div>
+
+            <div class="action-row">
+                <div class="controls">
+                    <button onclick="dec('ladyfinger')">−</button>
+                    <span id="ladyfinger">0</span>
+                    <button onclick="inc('ladyfinger')">+</button>
+                </div>
+                <button class="add-cart" onclick="addToCart('ladyfinger')">🛒 Add</button>
+            </div>
+        </div>
+
+        <!-- Beans -->
+        <div class="card">
+            <img
+                src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/ca/French_Beans.jpg/640px-French_Beans.jpg">
+            <div class="name">Beans</div>
+            <div class="qty">per 500 g</div>
+            <div class="price">₹26</div>
+
+            <div class="action-row">
+                <div class="controls">
+                    <button onclick="dec('beans')">−</button>
+                    <span id="beans">0</span>
+                    <button onclick="inc('beans')">+</button>
+                </div>
+                <button class="add-cart" onclick="addToCart('beans')">🛒 Add</button>
+            </div>
+        </div>
+
+        <!-- Capsicum -->
+        <div class="card">
+            <img
+                src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/3d/Capsicum_annuum_Grossum_group_-_various_colors.jpg/640px-Capsicum_annuum_Grossum_group_-_various_colors.jpg">
+            <div class="name">Capsicum</div>
+            <div class="qty">per 500 g</div>
+            <div class="price">₹32</div>
+
+            <div class="action-row">
+                <div class="controls">
+                    <button onclick="dec('capsicum')">−</button>
+                    <span id="capsicum">0</span>
+                    <button onclick="inc('capsicum')">+</button>
+                </div>
+                <button class="add-cart" onclick="addToCart('capsicum')">🛒 Add</button>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+
+        let cart = JSON.parse(localStorage.getItem("cart")) || {};
+
+        function inc(item) {
+            if (!cart[item]) cart[item] = 0;
+            cart[item]++;
+            save();
+        }
+
+        function dec(item) {
+            if (cart[item] > 0) {
+                cart[item]--;
+                save();
+            }
+        }
+
+        function save() {
+            localStorage.setItem("cart", JSON.stringify(cart));
+            updateUI();
+        }
+
+        function updateUI() {
+            document.querySelectorAll("span[id]").forEach(el => {
+                let item = el.id;
+                el.innerText = cart[item] || 0;
+            });
+        }
+
+        function addToCart(item) {
+            if (cart[item] && cart[item] > 0) {
+                alert(item + " added to cart ✅");
+            } else {
+                alert("Select quantity first ⚠️");
+            }
+        }
+
+        updateUI();
+
+        function goBack() {
+            window.location.href = "marketplace.html";
+        }
+
+        function goCart() {
+            window.location.href = "cart.html";
+        }
+
+    </script>
+
+</body>
+
+</html>

@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Login / Signup</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial;
+            background: url('https://images.unsplash.com/photo-1500382017468-9049fed747ef') no-repeat center/cover;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        /* GLASS BOX */
+        .container {
+            width: 350px;
+            padding: 30px;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            color: white;
+            text-align: center;
+            animation: fadeIn 1s ease;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* INPUT */
+        input {
+            width: 100%;
+            padding: 10px;
+            margin: 10px 0;
+            border: none;
+            border-radius: 5px;
+        }
+
+        /* BUTTON */
+        button {
+            width: 100%;
+            padding: 10px;
+            margin-top: 10px;
+            background: green;
+            color: white;
+            border: none;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            transform: scale(1.05);
+        }
+
+        /* TOGGLE TEXT */
+        .toggle {
+            margin-top: 10px;
+            cursor: pointer;
+            color: lightgreen;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h2 id="title">Login</h2>
+
+        <input type="text" id="username" placeholder="Username">
+        <input type="password" id="password" placeholder="Password">
+
+        <button onclick="submitForm()">Submit</button>
+
+        <div class="toggle" onclick="toggleForm()">Create new account</div>
+
+        <button onclick="goBack()">⬅ Back</button>
+
+    </div>
+
+    <script>
+
+        let isLogin = true;
+
+        // TOGGLE LOGIN/SIGNUP
+        function toggleForm() {
+            isLogin = !isLogin;
+
+            document.getElementById("title").innerText = isLogin ? "Login" : "Signup";
+            document.querySelector(".toggle").innerText =
+                isLogin ? "Create new account" : "Already have account?";
+        }
+
+        // SUBMIT
+        function submitForm() {
+
+            let user = document.getElementById("username").value;
+            let pass = document.getElementById("password").value;
+
+            if (!user || !pass) {
+                alert("Enter details");
+                return;
+            }
+
+            if (isLogin) {
+                alert("Login successful ✅");
+            } else {
+                alert("Account created ✅");
+            }
+
+            window.location.href = "index.html";
+        }
+
+        // BACK
+        function goBack() {
+            window.location.href = "index.html";
+        }
+
+    </script>
+
+</body>
+
+</html>

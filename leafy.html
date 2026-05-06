@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Leafy Vegetables</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #0d0d0d;
+            color: white;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            padding: 15px 25px;
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .products {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 20px;
+            padding: 25px;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 15px;
+            padding: 15px;
+            text-align: center;
+        }
+
+        .card img {
+            width: 100%;
+            height: 140px;
+            object-fit: cover;
+            border-radius: 10px;
+        }
+
+        .name {
+            margin: 10px 0 5px;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        .qty {
+            font-size: 12px;
+            opacity: 0.6;
+        }
+
+        .price {
+            margin-top: 5px;
+            font-weight: bold;
+            color: #81c784;
+        }
+
+        .controls {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .action-row {
+            margin-top: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        button {
+            background: #1b5e20;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            padding: 5px 10px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #2e7d32;
+        }
+
+        @media(max-width:900px) {
+            .products {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="header">
+        <div onclick="goBack()">⬅ Leafy Vegetables</div>
+        <div onclick="goCart()">🛒 Cart</div>
+    </div>
+
+    <div class="products">
+
+        <!-- Spinach -->
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1576045057995-568f588f82fb">
+            <div class="name">Spinach</div>
+            <div class="qty">per bunch</div>
+            <div class="price">₹15</div>
+
+            <div class="action-row">
+                <div class="controls">
+                    <button onclick="dec('spinach')">−</button>
+                    <span id="spinach">0</span>
+                    <button onclick="inc('spinach')">+</button>
+                </div>
+                <button onclick="addToCart('spinach')">🛒 Add</button>
+            </div>
+        </div>
+
+        <!-- Coriander -->
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1292928302636-c83cf1a2df9d">
+            <div class="name">Coriander</div>
+            <div class="qty">per bunch</div>
+            <div class="price">₹10</div>
+
+            <div class="action-row">
+                <div class="controls">
+                    <button onclick="dec('coriander')">−</button>
+                    <span id="coriander">0</span>
+                    <button onclick="inc('coriander')">+</button>
+                </div>
+                <button onclick="addToCart('coriander')">🛒 Add</button>
+            </div>
+        </div>
+
+        <!-- Mint -->
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1625943553852-781c6dd46f14">
+            <div class="name">Mint</div>
+            <div class="qty">per bunch</div>
+            <div class="price">₹12</div>
+
+            <div class="action-row">
+                <div class="controls">
+                    <button onclick="dec('mint')">−</button>
+                    <span id="mint">0</span>
+                    <button onclick="inc('mint')">+</button>
+                </div>
+                <button onclick="addToCart('mint')">🛒 Add</button>
+            </div>
+        </div>
+
+        <!-- Fenugreek -->
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1628773822503-930a7d4c8d2f">
+            <div class="name">Fenugreek</div>
+            <div class="qty">per bunch</div>
+            <div class="price">₹18</div>
+
+            <div class="action-row">
+                <div class="controls">
+                    <button onclick="dec('fenugreek')">−</button>
+                    <span id="fenugreek">0</span>
+                    <button onclick="inc('fenugreek')">+</button>
+                </div>
+                <button onclick="addToCart('fenugreek')">🛒 Add</button>
+            </div>
+        </div>
+
+        <!-- Lettuce -->
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1622205313162-be1d5712a43f">
+            <div class="name">Lettuce</div>
+            <div class="qty">per piece</div>
+            <div class="price">₹40</div>
+
+            <div class="action-row">
+                <div class="controls">
+                    <button onclick="dec('lettuce')">−</button>
+                    <span id="lettuce">0</span>
+                    <button onclick="inc('lettuce')">+</button>
+                </div>
+                <button onclick="addToCart('lettuce')">🛒 Add</button>
+            </div>
+        </div>
+
+        <!-- Curry Leaves -->
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1625944525847-0c5f3b1e7b3a">
+            <div class="name">Curry Leaves</div>
+            <div class="qty">per bunch</div>
+            <div class="price">₹10</div>
+
+            <div class="action-row">
+                <div class="controls">
+                    <button onclick="dec('curryleaves')">−</button>
+                    <span id="curryleaves">0</span>
+                    <button onclick="inc('curryleaves')">+</button>
+                </div>
+                <button onclick="addToCart('curryleaves')">🛒 Add</button>
+            </div>
+        </div>
+
+        <!-- Amaranthus -->
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1615485737651-3d4b3dce0e42">
+            <div class="name">Amaranthus</div>
+            <div class="qty">per bunch</div>
+            <div class="price">₹20</div>
+
+            <div class="action-row">
+                <div class="controls">
+                    <button onclick="dec('amaranthus')">−</button>
+                    <span id="amaranthus">0</span>
+                    <button onclick="inc('amaranthus')">+</button>
+                </div>
+                <button onclick="addToCart('amaranthus')">🛒 Add</button>
+            </div>
+        </div>
+
+        <!-- Kale -->
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1615484477778-ca3b77940c25">
+            <div class="name">Kale</div>
+            <div class="qty">per bunch</div>
+            <div class="price">₹60</div>
+
+            <div class="action-row">
+                <div class="controls">
+                    <button onclick="dec('kale')">−</button>
+                    <span id="kale">0</span>
+                    <button onclick="inc('kale')">+</button>
+                </div>
+                <button onclick="addToCart('kale')">🛒 Add</button>
+            </div>
+        </div>
+
+        <!-- Mustard -->
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1615485290382-441e4d1b0e78">
+            <div class="name">Mustard Greens</div>
+            <div class="qty">per bunch</div>
+            <div class="price">₹25</div>
+
+            <div class="action-row">
+                <div class="controls">
+                    <button onclick="dec('mustard')">−</button>
+                    <span id="mustard">0</span>
+                    <button onclick="inc('mustard')">+</button>
+                </div>
+                <button onclick="addToCart('mustard')">🛒 Add</button>
+            </div>
+        </div>
+
+        <!-- Dill -->
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1615485290234-9b2a4a2d3c09">
+            <div class="name">Dill</div>
+            <div class="qty">per bunch</div>
+            <div class="price">₹30</div>
+
+            <div class="action-row">
+                <div class="controls">
+                    <button onclick="dec('dill')">−</button>
+                    <span id="dill">0</span>
+                    <button onclick="inc('dill')">+</button>
+                </div>
+                <button onclick="addToCart('dill')">🛒 Add</button>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+
+        let cart = JSON.parse(localStorage.getItem("cart")) || {};
+
+        function inc(i) { cart[i] = (cart[i] || 0) + 1; save(); }
+        function dec(i) { if (cart[i] > 0) cart[i]--; save(); }
+
+        function save() {
+            localStorage.setItem("cart", JSON.stringify(cart));
+            updateUI();
+        }
+
+        function updateUI() {
+            document.querySelectorAll("span[id]").forEach(e => {
+                e.innerText = cart[e.id] || 0;
+            });
+        }
+
+        function addToCart(i) {
+            if (cart[i] > 0) alert(i + " added to cart ✅");
+            else alert("Select quantity first ⚠️");
+        }
+
+        updateUI();
+
+        function goBack() { window.location.href = "marketplace.html"; }
+        function goCart() { window.location.href = "cart.html"; }
+
+    </script>
+
+</body>
+
+</html>

@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Soil Types Guide</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial;
+            background: #0d0d0d;
+            color: white;
+        }
+
+        /* HERO */
+        .hero {
+            height: 85vh;
+            background: url('https://images.pexels.com/photos/1072824/pexels-photo-1072824.jpeg') no-repeat center/cover;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+        }
+
+        .hero h1 {
+            background: rgba(0, 0, 0, 0.6);
+            padding: 15px 30px;
+            border-radius: 12px;
+            backdrop-filter: blur(10px);
+            box-shadow: 6px 6px 20px rgba(0, 0, 0, 0.7);
+        }
+
+        .scroll {
+            margin-top: 20px;
+            animation: float 1.5s infinite;
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(8px);
+            }
+
+            100% {
+                transform: translateY(0);
+            }
+        }
+
+        /* SECTION */
+        .section {
+            display: flex;
+            align-items: center;
+            gap: 40px;
+            padding: 60px;
+            max-width: 1100px;
+            margin: auto;
+
+            opacity: 0;
+            transform: translateY(60px);
+            transition: 0.8s ease;
+        }
+
+        .section.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ALTERNATE */
+        .section:nth-child(even) {
+            flex-direction: row-reverse;
+        }
+
+        /* IMAGE */
+        .section img {
+            width: 350px;
+            height: 230px;
+            object-fit: cover;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.6);
+        }
+
+        /* TEXT */
+        .text {
+            flex: 1;
+        }
+
+        ul {
+            line-height: 1.9;
+        }
+
+        /* BUTTON */
+        .btn {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+
+            padding: 10px 20px;
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(12px);
+            border: none;
+            color: white;
+            border-radius: 12px;
+            cursor: pointer;
+
+            box-shadow: 6px 6px 20px rgba(0, 0, 0, 0.7);
+            transition: 0.3s;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px) scale(1.05);
+        }
+    </style>
+</head>
+
+<body>
+
+    <button class="btn" onclick="goBack()">⬅ Back</button>
+
+    <!-- HERO -->
+    <div class="hero">
+        <h1>🌍 Soil Types & Crops</h1>
+        <div class="scroll">⬇ Scroll</div>
+    </div>
+
+    <!-- CLAY -->
+    <div class="section">
+        <img src="https://images.pexels.com/photos/1459335/pexels-photo-1459335.jpeg"
+            onerror="this.src='https://images.pexels.com/photos/248880/pexels-photo-248880.jpeg'">
+        <div class="text">
+            <h2>🟤 Clay Soil</h2>
+            <ul>
+                <li>Dense soil with high water retention</li>
+                <li>Sticky when wet, cracks when dry</li>
+                <li>Supports early plant sprouting</li>
+                <li>Rich in nutrients but poor drainage</li>
+                <li>Best for crops like rice</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- SANDY -->
+    <div class="section">
+        <img src="https://images.pexels.com/photos/1002703/pexels-photo-1002703.jpeg"
+            onerror="this.src='https://images.pexels.com/photos/34950/pexels-photo.jpg'">
+        <div class="text">
+            <h2>🟡 Sandy Soil</h2>
+            <ul>
+                <li>Loose particles with low water retention</li>
+                <li>Supports small plant roots</li>
+                <li>Drains water quickly</li>
+                <li>Low nutrients</li>
+                <li>Needs frequent watering</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- LOAM -->
+    <div class="section">
+        <img src="https://images.pexels.com/photos/1072824/pexels-photo-1072824.jpeg"
+            onerror="this.src='https://images.pexels.com/photos/2131784/pexels-photo-2131784.jpeg'">
+        <div class="text">
+            <h2>🌱 Loamy Soil</h2>
+            <ul>
+                <li>Perfect mix of sand, silt, clay</li>
+                <li>Best soil for plant growth</li>
+                <li>Balanced moisture and nutrients</li>
+                <li>Supports healthy sprouting</li>
+                <li>Highly fertile</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- SILT SOIL (FIXED PROPERLY) -->
+    <div class="section">
+        <img src="https://images.pexels.com/photos/6508073/pexels-photo-6508073.jpeg"
+            onerror="this.src='https://images.pexels.com/photos/248880/pexels-photo-248880.jpeg'">
+        <div class="text">
+            <h2>⚪ Silt Soil</h2>
+            <ul>
+                <li>Fine and smooth soil texture</li>
+                <li>Retains moisture better than sandy soil</li>
+                <li>Highly fertile and easy to cultivate</li>
+                <li>Supports steady plant growth</li>
+                <li>Requires proper drainage control</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- BLACK -->
+    <div class="section">
+        <img src="https://images.pexels.com/photos/4503273/pexels-photo-4503273.jpeg"
+            onerror="this.src='https://images.pexels.com/photos/2131784/pexels-photo-2131784.jpeg'">
+        <div class="text">
+            <h2>⚫ Black Soil</h2>
+            <ul>
+                <li>Dark rich soil ideal for cotton</li>
+                <li>Excellent moisture retention</li>
+                <li>Supports deep root growth</li>
+                <li>Expands and cracks naturally</li>
+                <li>Very fertile</li>
+            </ul>
+        </div>
+    </div>
+
+    <script>
+
+        // SCROLL ANIMATION
+        let sections = document.querySelectorAll(".section");
+
+        window.addEventListener("scroll", () => {
+            sections.forEach(sec => {
+                let pos = sec.getBoundingClientRect().top;
+                if (pos < window.innerHeight - 100) {
+                    sec.classList.add("show");
+                }
+            });
+        });
+
+        // BACK
+        function goBack() {
+            window.location.href = "index.html";
+        }
+
+    </script>
+
+</body>
+
+</html>

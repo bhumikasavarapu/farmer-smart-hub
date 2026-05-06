@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Seeds</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial;
+            background: #0d0d0d;
+            color: white;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            padding: 15px 25px;
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .products {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 20px;
+            padding: 25px;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 15px;
+            padding: 15px;
+            text-align: center;
+        }
+
+        .card img {
+            width: 100%;
+            height: 120px;
+            object-fit: cover;
+            border-radius: 10px;
+        }
+
+        .name {
+            margin: 10px 0 5px;
+        }
+
+        .qty {
+            font-size: 12px;
+            opacity: 0.6;
+        }
+
+        .price {
+            font-weight: bold;
+            margin-top: 5px;
+        }
+
+        .controls {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .action-row {
+            margin-top: 10px;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        button {
+            background: #2e7d32;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            padding: 5px 10px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #43a047;
+        }
+
+        @media(max-width:900px) {
+            .products {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="header">
+        <div onclick="goBack()">⬅ Seeds</div>
+        <div onclick="goCart()">🛒 Cart</div>
+    </div>
+
+    <div class="products">
+
+        <!-- TEMPLATE APPLIED TO ALL -->
+
+        <div class="card">
+            <img src="https://source.unsplash.com/300x200/?tomato-seeds">
+            <div class="name">Tomato Seeds</div>
+            <div class="qty">per 100 g</div>
+            <div class="price">₹40</div>
+
+            <div class="action-row">
+                <div class="controls">
+                    <button onclick="dec('tomato-seeds')">−</button>
+                    <span id="tomato-seeds">0</span>
+                    <button onclick="inc('tomato-seeds')">+</button>
+                </div>
+                <button onclick="addToCart('tomato-seeds')">🛒 Add</button>
+            </div>
+        </div>
+
+        <div class="card">
+            <img src="https://source.unsplash.com/300x200/?sunflower-seeds">
+            <div class="name">Sunflower Seeds</div>
+            <div class="qty">per 200 g</div>
+            <div class="price">₹60</div>
+
+            <div class="action-row">
+                <div class="controls">
+                    <button onclick="dec('sunflower-seeds')">−</button>
+                    <span id="sunflower-seeds">0</span>
+                    <button onclick="inc('sunflower-seeds')">+</button>
+                </div>
+                <button onclick="addToCart('sunflower-seeds')">🛒 Add</button>
+            </div>
+        </div>
+
+        <div class="card">
+            <img src="https://source.unsplash.com/300x200/?pumpkin-seeds">
+            <div class="name">Pumpkin Seeds</div>
+            <div class="qty">per 200 g</div>
+            <div class="price">₹80</div>
+
+            <div class="action-row">
+                <div class="controls">
+                    <button onclick="dec('pumpkin-seeds')">−</button>
+                    <span id="pumpkin-seeds">0</span>
+                    <button onclick="inc('pumpkin-seeds')">+</button>
+                </div>
+                <button onclick="addToCart('pumpkin-seeds')">🛒 Add</button>
+            </div>
+        </div>
+
+        <div class="card">
+            <img src="https://source.unsplash.com/300x200/?coriander-seeds">
+            <div class="name">Coriander Seeds</div>
+            <div class="qty">per 100 g</div>
+            <div class="price">₹30</div>
+
+            <div class="action-row">
+                <div class="controls">
+                    <button onclick="dec('coriander-seeds')">−</button>
+                    <span id="coriander-seeds">0</span>
+                    <button onclick="inc('coriander-seeds')">+</button>
+                </div>
+                <button onclick="addToCart('coriander-seeds')">🛒 Add</button>
+            </div>
+        </div>
+
+        <div class="card">
+            <img src="https://source.unsplash.com/300x200/?mustard-seeds">
+            <div class="name">Mustard Seeds</div>
+            <div class="qty">per 100 g</div>
+            <div class="price">₹25</div>
+
+            <div class="action-row">
+                <div class="controls">
+                    <button onclick="dec('mustard-seeds')">−</button>
+                    <span id="mustard-seeds">0</span>
+                    <button onclick="inc('mustard-seeds')">+</button>
+                </div>
+                <button onclick="addToCart('mustard-seeds')">🛒 Add</button>
+            </div>
+        </div>
+
+        <div class="card">
+            <img src="https://source.unsplash.com/300x200/?chia-seeds">
+            <div class="name">Chia Seeds</div>
+            <div class="qty">per 250 g</div>
+            <div class="price">₹120</div>
+
+            <div class="action-row">
+                <div class="controls">
+                    <button onclick="dec('chia-seeds')">−</button>
+                    <span id="chia-seeds">0</span>
+                    <button onclick="inc('chia-seeds')">+</button>
+                </div>
+                <button onclick="addToCart('chia-seeds')">🛒 Add</button>
+            </div>
+        </div>
+
+        <div class="card">
+            <img src="https://source.unsplash.com/300x200/?flax-seeds">
+            <div class="name">Flax Seeds</div>
+            <div class="qty">per 250 g</div>
+            <div class="price">₹90</div>
+
+            <div class="action-row">
+                <div class="controls">
+                    <button onclick="dec('flax-seeds')">−</button>
+                    <span id="flax-seeds">0</span>
+                    <button onclick="inc('flax-seeds')">+</button>
+                </div>
+                <button onclick="addToCart('flax-seeds')">🛒 Add</button>
+            </div>
+        </div>
+
+        <div class="card">
+            <img src="https://source.unsplash.com/300x200/?sesame-seeds">
+            <div class="name">Sesame Seeds</div>
+            <div class="qty">per 200 g</div>
+            <div class="price">₹70</div>
+
+            <div class="action-row">
+                <div class="controls">
+                    <button onclick="dec('sesame-seeds')">−</button>
+                    <span id="sesame-seeds">0</span>
+                    <button onclick="inc('sesame-seeds')">+</button>
+                </div>
+                <button onclick="addToCart('sesame-seeds')">🛒 Add</button>
+            </div>
+        </div>
+
+        <div class="card">
+            <img src="https://source.unsplash.com/300x200/?watermelon-seeds">
+            <div class="name">Watermelon Seeds</div>
+            <div class="qty">per 150 g</div>
+            <div class="price">₹50</div>
+
+            <div class="action-row">
+                <div class="controls">
+                    <button onclick="dec('watermelon-seeds')">−</button>
+                    <span id="watermelon-seeds">0</span>
+                    <button onclick="inc('watermelon-seeds')">+</button>
+                </div>
+                <button onclick="addToCart('watermelon-seeds')">🛒 Add</button>
+            </div>
+        </div>
+
+        <div class="card">
+            <img src="https://source.unsplash.com/300x200/?fenugreek-seeds">
+            <div class="name">Fenugreek Seeds</div>
+            <div class="qty">per 100 g</div>
+            <div class="price">₹20</div>
+
+            <div class="action-row">
+                <div class="controls">
+                    <button onclick="dec('fenugreek-seeds')">−</button>
+                    <span id="fenugreek-seeds">0</span>
+                    <button onclick="inc('fenugreek-seeds')">+</button>
+                </div>
+                <button onclick="addToCart('fenugreek-seeds')">🛒 Add</button>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+
+        let cart = JSON.parse(localStorage.getItem("cart")) || {};
+
+        function inc(i) { cart[i] = (cart[i] || 0) + 1; save(); }
+        function dec(i) { if (cart[i] > 0) cart[i]--; save(); }
+
+        function save() {
+            localStorage.setItem("cart", JSON.stringify(cart));
+            updateUI();
+        }
+
+        function updateUI() {
+            document.querySelectorAll("span[id]").forEach(e => {
+                e.innerText = cart[e.id] || 0;
+            });
+        }
+
+        function addToCart(i) {
+            if (cart[i] > 0) alert(i + " added to cart ✅");
+            else alert("Select quantity first ⚠️");
+        }
+
+        updateUI();
+
+        function goBack() { window.location.href = "marketplace.html"; }
+        function goCart() { window.location.href = "cart.html"; }
+
+    </script>
+
+</body>
+
+</html>

@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Product</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial;
+            background: #0d0d0d;
+            color: white;
+            padding: 30px;
+        }
+
+        .container {
+            display: flex;
+            gap: 40px;
+        }
+
+        img {
+            width: 300px;
+            border-radius: 15px;
+        }
+
+        .info {
+            max-width: 400px;
+        }
+
+        .name {
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+
+        .price {
+            font-size: 22px;
+            margin: 10px 0;
+        }
+
+        .qty {
+            opacity: 0.6;
+        }
+
+        .btn {
+            margin-top: 20px;
+            padding: 10px 20px;
+            border-radius: 10px;
+            border: none;
+            background: #2e7d32;
+            color: white;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <img id="productImg">
+
+        <div class="info">
+            <div class="name" id="productName"></div>
+            <div class="qty" id="productQty"></div>
+            <div class="price" id="productPrice"></div>
+            <button class="btn">Add to Cart</button>
+        </div>
+    </div>
+
+    <script>
+
+        // 🔥 MASTER PRODUCT DATABASE
+        const products = {
+
+            // Vegetables
+            tomato: {
+                name: "Tomato",
+                price: "₹20",
+                qty: "1 kg",
+                img: "https://source.unsplash.com/300x200/?tomato"
+            },
+
+            potato: {
+                name: "Potato",
+                price: "₹25",
+                qty: "1 kg",
+                img: "https://source.unsplash.com/300x200/?potato"
+            },
+
+            onion: {
+                name: "Onion",
+                price: "₹30",
+                qty: "1 kg",
+                img: "https://source.unsplash.com/300x200/?onion"
+            },
+
+            carrot: {
+                name: "Carrot",
+                price: "₹18",
+                qty: "500 g",
+                img: "https://source.unsplash.com/300x200/?carrot"
+            },
+
+            // Seeds
+            "sunflower-seeds": {
+                name: "Sunflower Seeds",
+                price: "₹60",
+                qty: "200 g",
+                img: "https://source.unsplash.com/300x200/?sunflower-seeds"
+            },
+
+            // Soil
+            "garden-soil": {
+                name: "Garden Soil",
+                price: "₹120",
+                qty: "10 kg bag",
+                img: "https://source.unsplash.com/300x200/?soil"
+            }
+
+        };
+
+        // 🔥 GET URL PARAM
+        const params = new URLSearchParams(window.location.search);
+        const item = params.get("item");
+
+        // 🔥 LOAD DATA
+        const product = products[item];
+
+        if (product) {
+            document.getElementById("productName").innerText = product.name;
+            document.getElementById("productPrice").innerText = product.price;
+            document.getElementById("productQty").innerText = product.qty;
+            document.getElementById("productImg").src = product.img;
+        } else {
+            document.body.innerHTML = "<h2>Product Not Found</h2>";
+        }
+
+    </script>
+
+</body>
+
+</html>

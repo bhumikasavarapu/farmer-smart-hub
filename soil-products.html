@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Soil Products</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial;
+            background: #0d0d0d;
+            color: white;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            padding: 15px 25px;
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .products {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 20px;
+            padding: 25px;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 15px;
+            padding: 15px;
+            text-align: center;
+        }
+
+        .card img {
+            width: 100%;
+            height: 120px;
+            object-fit: cover;
+            border-radius: 10px;
+        }
+
+        .name {
+            margin-top: 10px;
+        }
+
+        .qty {
+            font-size: 12px;
+            opacity: 0.6;
+        }
+
+        .price {
+            font-weight: bold;
+            margin-top: 5px;
+        }
+
+        .controls {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .add-btn {
+            margin-top: 10px;
+            padding: 6px 10px;
+            background: #2e7d32;
+            border: none;
+            border-radius: 6px;
+            color: white;
+            cursor: pointer;
+        }
+
+        button {
+            background: #2e7d32;
+            border: none;
+            color: white;
+            border-radius: 5px;
+            padding: 5px 10px;
+            cursor: pointer;
+        }
+
+        @media(max-width:900px) {
+            .products {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="header">
+        <div onclick="goBack()">⬅ Soil Products</div>
+        <div onclick="goCart()">🛒 Cart</div>
+    </div>
+
+    <div class="products">
+
+        <!-- Garden Soil -->
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1589923188900-85dae523342b">
+            <div class="name">Garden Soil</div>
+            <div class="qty">per 10 kg bag</div>
+            <div class="price">₹120</div>
+            <div class="controls">
+                <button onclick="dec('garden')">−</button>
+                <span id="garden">0</span>
+                <button onclick="inc('garden')">+</button>
+            </div>
+            <button class="add-btn" onclick="addToCart('garden')">🛒 Add</button>
+        </div>
+
+        <!-- Compost -->
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1598514982451-b0c5e0f6b5c2">
+            <div class="name">Organic Compost</div>
+            <div class="qty">per 5 kg bag</div>
+            <div class="price">₹150</div>
+            <div class="controls">
+                <button onclick="dec('compost')">−</button>
+                <span id="compost">0</span>
+                <button onclick="inc('compost')">+</button>
+            </div>
+            <button class="add-btn" onclick="addToCart('compost')">🛒 Add</button>
+        </div>
+
+        <!-- Vermicompost -->
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1611078489935-0cb964de46d6">
+            <div class="name">Vermicompost</div>
+            <div class="qty">per 5 kg bag</div>
+            <div class="price">₹180</div>
+            <div class="controls">
+                <button onclick="dec('vermi')">−</button>
+                <span id="vermi">0</span>
+                <button onclick="inc('vermi')">+</button>
+            </div>
+            <button class="add-btn" onclick="addToCart('vermi')">🛒 Add</button>
+        </div>
+
+        <!-- Red Soil -->
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1600170311833-c2cf5280ce49">
+            <div class="name">Red Soil</div>
+            <div class="qty">per 25 kg bag</div>
+            <div class="price">₹200</div>
+            <div class="controls">
+                <button onclick="dec('red')">−</button>
+                <span id="red">0</span>
+                <button onclick="inc('red')">+</button>
+            </div>
+            <button class="add-btn" onclick="addToCart('red')">🛒 Add</button>
+        </div>
+
+        <!-- Black Soil -->
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1622383563227-04401ab4e5ea">
+            <div class="name">Black Soil</div>
+            <div class="qty">per 25 kg bag</div>
+            <div class="price">₹220</div>
+            <div class="controls">
+                <button onclick="dec('black')">−</button>
+                <span id="black">0</span>
+                <button onclick="inc('black')">+</button>
+            </div>
+            <button class="add-btn" onclick="addToCart('black')">🛒 Add</button>
+        </div>
+
+        <!-- Potting Mix -->
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1594224457860-23b9d3b1a8c6">
+            <div class="name">Potting Mix</div>
+            <div class="qty">per 10 kg bag</div>
+            <div class="price">₹250</div>
+            <div class="controls">
+                <button onclick="dec('potting')">−</button>
+                <span id="potting">0</span>
+                <button onclick="inc('potting')">+</button>
+            </div>
+            <button class="add-btn" onclick="addToCart('potting')">🛒 Add</button>
+        </div>
+
+        <!-- Cocopeat -->
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1615485290178-6c4c5b61d975">
+            <div class="name">Cocopeat</div>
+            <div class="qty">per 5 kg block</div>
+            <div class="price">₹300</div>
+            <div class="controls">
+                <button onclick="dec('coco')">−</button>
+                <span id="coco">0</span>
+                <button onclick="inc('coco')">+</button>
+            </div>
+            <button class="add-btn" onclick="addToCart('coco')">🛒 Add</button>
+        </div>
+
+        <!-- River Sand -->
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1501785888041-af3ef285b470">
+            <div class="name">River Sand</div>
+            <div class="qty">per 20 kg bag</div>
+            <div class="price">₹100</div>
+            <div class="controls">
+                <button onclick="dec('sand')">−</button>
+                <span id="sand">0</span>
+                <button onclick="inc('sand')">+</button>
+            </div>
+            <button class="add-btn" onclick="addToCart('sand')">🛒 Add</button>
+        </div>
+
+        <!-- Clay Soil -->
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1611078489935-0cb964de46d6">
+            <div class="name">Clay Soil</div>
+            <div class="qty">per 20 kg bag</div>
+            <div class="price">₹130</div>
+            <div class="controls">
+                <button onclick="dec('clay')">−</button>
+                <span id="clay">0</span>
+                <button onclick="inc('clay')">+</button>
+            </div>
+            <button class="add-btn" onclick="addToCart('clay')">🛒 Add</button>
+        </div>
+
+        <!-- Bulk Soil -->
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1519681393784-d120267933ba">
+            <div class="name">Bulk Soil</div>
+            <div class="qty">per ton</div>
+            <div class="price">₹3500</div>
+            <div class="controls">
+                <button onclick="dec('bulk')">−</button>
+                <span id="bulk">0</span>
+                <button onclick="inc('bulk')">+</button>
+            </div>
+            <button class="add-btn" onclick="addToCart('bulk')">🛒 Add</button>
+        </div>
+
+    </div>
+
+    <script>
+
+        let cart = JSON.parse(localStorage.getItem("cart")) || {};
+
+        function inc(item) {
+            cart[item] = (cart[item] || 0) + 1;
+            save();
+        }
+
+        function dec(item) {
+            if (cart[item] > 0) {
+                cart[item]--;
+                save();
+            }
+        }
+
+        function addToCart(item) {
+            if (cart[item] > 0) {
+                save();
+                alert("Added to cart");
+            } else {
+                alert("Select quantity first");
+            }
+        }
+
+        function save() {
+            localStorage.setItem("cart", JSON.stringify(cart));
+            updateUI();
+        }
+
+        function updateUI() {
+            document.querySelectorAll("span[id]").forEach(el => {
+                el.innerText = cart[el.id] || 0;
+            });
+        }
+
+        updateUI();
+
+        function goBack() {
+            window.location.href = "marketplace.html";
+        }
+
+        function goCart() {
+            window.location.href = "cart.html";
+        }
+
+    </script>
+
+</body>
+
+</html>
